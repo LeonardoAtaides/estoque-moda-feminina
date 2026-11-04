@@ -8,9 +8,9 @@ RUN npm ci
 
 COPY . .
 
-RUN DATABASE_URL="mysql://root:root@localhost:3306/estoque" npx prisma generate
+RUN DATABASE_URL="mysql://user:password@localhost:3306/database" npx prisma generate
 
-RUN npm run build
+RUN DATABASE_URL="mysql://user:password@localhost:3306/database" npm run build
 
 EXPOSE 3000
 
